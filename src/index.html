@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Top Hover Sticky Note</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="note-shell">
+      <header class="titlebar">
+        <div>
+          <strong>便签</strong>
+          <span id="status">已准备</span>
+        </div>
+        <div class="actions">
+          <button id="openBtn" title="打开便签文件" type="button">打开</button>
+          <button id="saveFileBtn" title="保存为便签文件" type="button">导出</button>
+          <button id="clearBtn" title="清空内容" type="button">清空</button>
+          <button id="hideBtn" title="隐藏便签" type="button">隐藏</button>
+        </div>
+      </header>
+
+      <section
+        id="editor"
+        class="editor"
+        contenteditable="true"
+        spellcheck="false"
+        aria-label="便签内容"
+        data-placeholder="在这里记录。可直接 Ctrl+V 粘贴图片。"
+      ></section>
+    </main>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>

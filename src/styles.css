@@ -1,0 +1,172 @@
+:root {
+  color-scheme: dark;
+  font-family:
+    "Microsoft YaHei UI",
+    "Microsoft YaHei",
+    "Segoe UI",
+    sans-serif;
+  background: transparent;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  padding: 10px;
+  user-select: none;
+}
+
+.note-shell {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-rows: 50px 1fr;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(35, 38, 45, 0.97), rgba(18, 19, 23, 0.98)),
+    #15171b;
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.48),
+    0 0 0 1px rgba(0, 0, 0, 0.36);
+}
+
+.titlebar {
+  -webkit-app-region: drag;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #f4f5f7;
+}
+
+.titlebar strong {
+  display: block;
+  font-size: 15px;
+  line-height: 20px;
+  letter-spacing: 0;
+}
+
+#status {
+  display: block;
+  min-width: 72px;
+  margin-top: 1px;
+  color: #94a0ad;
+  font-size: 11px;
+  line-height: 14px;
+}
+
+.actions {
+  -webkit-app-region: no-drag;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+button {
+  min-width: 44px;
+  height: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #e9edf2;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: rgba(120, 184, 255, 0.45);
+  background: rgba(120, 184, 255, 0.14);
+}
+
+.editor {
+  margin: 0;
+  padding: 18px 20px 22px;
+  overflow: auto;
+  color: #f2f4f8;
+  font-size: 16px;
+  line-height: 1.62;
+  outline: none;
+  user-select: text;
+  caret-color: #8bc6ff;
+  word-break: break-word;
+}
+
+.editor:empty::before {
+  content: attr(data-placeholder);
+  color: #6d7783;
+  pointer-events: none;
+}
+
+.image-block {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px 0;
+  padding: 0;
+  clear: both;
+}
+
+.image-block img {
+  display: block;
+  max-width: 100%;
+  max-height: 220px;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.image-block.selected img {
+  border-color: rgba(139, 198, 255, 0.85);
+  box-shadow: 0 0 0 2px rgba(139, 198, 255, 0.22);
+}
+
+.image-remove {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  min-width: 42px;
+  height: 24px;
+  opacity: 0;
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(8, 10, 14, 0.78);
+  font-size: 12px;
+}
+
+.image-block:hover .image-remove,
+.image-block.selected .image-remove {
+  opacity: 1;
+}
+
+.editor a {
+  color: #8bc6ff;
+}
+
+.editor::-webkit-scrollbar {
+  width: 10px;
+}
+
+.editor::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.editor::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: rgba(150, 160, 174, 0.38);
+  background-clip: padding-box;
+}

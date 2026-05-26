@@ -1,0 +1,40 @@
+{
+  "name": "top-hover-sticky-note",
+  "version": "1.0.0",
+  "description": "A dark sticky note that appears when the cursor reaches the top of the screen.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "package": "electron-builder --win dir"
+  },
+  "keywords": [
+    "sticky-note",
+    "electron",
+    "desktop"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^30.5.1",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "local.top-hover-sticky-note",
+    "productName": "Top Hover Sticky Note",
+    "electronDist": "node_modules/electron/dist",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "signAndEditExecutable": false,
+      "target": "dir"
+    }
+  }
+}
